@@ -1,6 +1,6 @@
 // Keeps an issue named "NuGet downloads" up to date with the download counts of this
-// project's NuGet packages, and comments on it when a count goes up, so the repository
-// owner is notified. Run by .github/workflows/downloads.yml through actions/github-script.
+// project's NuGet packages, and comments on it when a count goes up. The comments mention
+// no one, so they only notify people subscribed to the issue. Run by .github/workflows/downloads.yml through actions/github-script.
 
 const PACKAGES = ['CopybookKit', 'CopybookKit.Tool'];
 const TITLE = 'NuGet downloads';
@@ -64,7 +64,7 @@ function makeBody(counts, totals, today, workflowUrl) {
     return c ? `| ${link} | ${c.version} | ${c.total.toLocaleString('en-US')} |` : `| ${id} | not on NuGet yet | 0 |`;
   });
   return [
-    `Download counts of this project's NuGet packages, updated daily by the [NuGet downloads workflow](${workflowUrl}). When a count goes up, a comment is added here and the repository owner is notified.`,
+    `Download counts of this project's NuGet packages, updated daily by the [NuGet downloads workflow](${workflowUrl}). When a count goes up, a comment is added here. Subscribe to this issue to get a notification for each one.`,
     '',
     '| Package | Latest version | Total downloads |',
     '|---|---|---|',
@@ -122,7 +122,7 @@ module.exports = async function report({ github, context, core, packages = PACKA
       owner,
       repo,
       issue_number: issue.number,
-      body: `@${owner} New NuGet downloads${since}:\n\n${increases.join('\n')}`,
+      body: `New NuGet downloads${since}:\n\n${increases.join('\n')}`,
     });
     core.info(`Commented on issue #${issue.number}: ${increases.length} package(s) went up.`);
   } else {
