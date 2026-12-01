@@ -1,0 +1,16 @@
+name: Feature request
+description: Something CopybookKit refuses or doesn't do yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: For example a COBOL clause, a record format or an output format. The README's Limits section lists what is not supported.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example copybook or file layout
+      render: cobol

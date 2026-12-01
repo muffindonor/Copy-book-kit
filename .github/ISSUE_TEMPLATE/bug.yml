@@ -1,0 +1,34 @@
+name: Bug report
+description: A copybook or data file is read wrongly, or the tool fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste real customer data. Make up or anonymise a few records. Security problems go through the private report in SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: CopybookKit version
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: copybook
+    attributes:
+      label: Copybook
+      render: cobol
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you ran
+      description: The command line or code, and the encoding and record format of the file.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
